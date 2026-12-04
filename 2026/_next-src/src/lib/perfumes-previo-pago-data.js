@@ -246,7 +246,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 163500,
     description:
-      'Bergamota, notas verdes · Melón, piña, notas dulces (gourmand), ámbar · Vainilla, almizcle, maderas Inspirado en Xerjoff Erba Pura.',
+      'Bergamota, notas verdes · Melón, piña, notas dulces (gourmand), ámbar · Vainilla, almizcle, maderas',
     images: [
     asset('al-haramain--amber-oud-gold-edition-1.webp'),
     ],
