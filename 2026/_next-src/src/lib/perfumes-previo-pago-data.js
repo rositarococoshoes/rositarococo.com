@@ -67,7 +67,7 @@ export const FAMILY_LABEL = {
 
 export const PAGE_COPY = {
   title: 'Encontrá tu perfume',
-  lede: 'Perfumes para mujer, hombre y unisex, con envío gratis a todo el país.',
+  lede: 'Para mujer, hombre y unisex. Envío gratis a todo el país.',
   checkoutTitle: 'Casi listos. Completá tus datos',
   paymentLegend:
     'Elegí cómo querés pagar. Con tarjeta o saldo MercadoPago te redirigimos al link de pago seguro. ' +
@@ -1454,7 +1454,7 @@ export const PRODUCT_BY_ID = new Map(PRODUCTS.map((p) => [p.id, p]));
 export const TRUST_POINTS = [
   {
     title: `${PRODUCTS.length} perfumes`,
-    body: 'Armaf, Afnan, Lattafa, Rasasi y otras marcas, con notas de salida, corazón y fondo.',
+    body: 'Armaf, Afnan, Lattafa, Rasasi y más, con notas de salida, corazón y fondo.',
   },
   {
     title: 'Pagá como quieras',

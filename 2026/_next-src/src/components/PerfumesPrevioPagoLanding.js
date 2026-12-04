@@ -84,7 +84,7 @@ function CatalogFilters({ gender, onGender, family, onFamily, shown }) {
       </div>
 
       <div className="pp-filter-block">
-        <span className="pp-filter-label">Familia de aroma</span>
+        <span className="pp-filter-label">Aroma</span>
         <div className="pp-family-chips" role="group" aria-label="Filtrar por familia de aromas">
           {FAMILIES.map((entry) => {
             const count = entry.id === 'todos' ? null : counts.byFamily[entry.id] || 0;
@@ -106,7 +106,7 @@ function CatalogFilters({ gender, onGender, family, onFamily, shown }) {
       </div>
 
       <p className="pp-filter-count" aria-live="polite">
-        {shown === PRODUCTS.length ? `${PRODUCTS.length} perfumes` : `${shown} de ${PRODUCTS.length}`}
+        {shown === PRODUCTS.length ? '' : `${shown} de ${PRODUCTS.length} perfumes`}
       </p>
     </div>
   );
@@ -296,8 +296,11 @@ function CartPanel({
 }) {
   const cbu = paymentMethod === 'cbu';
 
+  // Sin items no hay nada que mostrar: el carrito aparece al agregar el primero.
+  if (!expanded && !cartEntries.length) return null;
+
   return (
-    <div className={`pp-cart ${expanded ? 'is-open' : ''}`}>
+    <div className={`pp-cart ${expanded ? 'is-open' : ''}${!expanded && cartEntries.length ? ' has-quick' : ''}`}>
       <button
         type="button"
         className="pp-cart-toggle"
@@ -327,21 +330,13 @@ function CartPanel({
           </span>
         </div>
 
-        {cartEntries.length ? (
-          <div className="pp-tier-rail">
-            {[1, 2, 3].map((count) => {
-              const active = cartEntries.length === count;
-              const off = discountFor(count);
-              return (
-                <span key={count} className={`pp-tier${active ? ' is-active' : ''}`}>
-                  <small>{count === 1 ? '1 perfume' : `${count} perfumes`}</small>
-                  <strong>{off ? `−${formatCurrency(off)}` : 'Sin descuento'}</strong>
-                </span>
-              );
-            })}
-          </div>
-        ) : null}
       </button>
+
+      {!expanded && cartEntries.length ? (
+        <button type="button" className="pp-cart-primary pp-cart-quick" onClick={onGoCheckout}>
+          Finalizar pedido →
+        </button>
+      ) : null}
 
       {expanded ? (
         <div className="pp-cart-body">
@@ -356,6 +351,21 @@ function CartPanel({
               ✕ Cerrar
             </button>
           </div>
+
+          {cartEntries.length ? (
+            <div className="pp-tier-rail">
+              {[1, 2, 3].map((count) => {
+                const active = cartEntries.length === count;
+                const off = discountFor(count);
+                return (
+                  <span key={count} className={`pp-tier${active ? ' is-active' : ''}`}>
+                    <small>{count === 1 ? '1 perfume' : `${count} perfumes`}</small>
+                    <strong>{off ? `−${formatCurrency(off)}` : 'Sin descuento'}</strong>
+                  </span>
+                );
+              })}
+            </div>
+          ) : null}
 
           {cartEntries.length ? (
             <ul className="pp-cart-list">
@@ -474,13 +484,14 @@ function CheckoutForm({
 
       <div className="pp-field">
         <span>Nombre y apellido</span>
-        <input value={formState.name} onChange={(e) => update('name', e.target.value)} placeholder="Quién recibe" required />
+        <input value={formState.name} onChange={(e) => update('name', e.target.value)} placeholder="Quién recibe" aria-label="Nombre y apellido" required />
       </div>
 
       <div className="pp-field">
         <span>Email</span>
         <input
           type="email"
+          aria-label="Email"
           value={formState.email}
           onChange={(e) => update('email', e.target.value)}
           placeholder="tuemail@ejemplo.com"
@@ -492,6 +503,7 @@ function CheckoutForm({
       <div className="pp-field">
         <span>WhatsApp</span>
         <input
+          aria-label="WhatsApp"
           value={formState.whatsapp}
           onChange={(e) => update('whatsapp', e.target.value)}
           onBlur={() => {
@@ -509,6 +521,7 @@ function CheckoutForm({
       <div className="pp-field">
         <span>DNI</span>
         <input
+          aria-label="DNI"
           value={formState.dni}
           onChange={(e) => update('dni', e.target.value)}
           placeholder="Sin puntos"
@@ -519,22 +532,22 @@ function CheckoutForm({
 
       <div className="pp-field">
         <span>Calle y número (piso/dpto)</span>
-        <input value={formState.street} onChange={(e) => update('street', e.target.value)} placeholder="Ej: Av. Siempreviva 742, 3B" required />
+        <input value={formState.street} onChange={(e) => update('street', e.target.value)} placeholder="Ej: Av. Siempreviva 742, 3B" aria-label="Calle y número" required />
       </div>
 
       <div className="pp-field">
         <span>Código postal</span>
-        <input value={formState.postalCode} onChange={(e) => update('postalCode', e.target.value)} placeholder="1425" required inputMode="numeric" />
+        <input value={formState.postalCode} onChange={(e) => update('postalCode', e.target.value)} placeholder="1425" aria-label="Código postal" required inputMode="numeric" />
       </div>
 
       <div className="pp-field">
         <span>Localidad</span>
-        <input value={formState.locality} onChange={(e) => update('locality', e.target.value)} placeholder="Palermo" required />
+        <input value={formState.locality} onChange={(e) => update('locality', e.target.value)} placeholder="Palermo" aria-label="Localidad" required />
       </div>
 
       <div className="pp-field">
         <span>Provincia</span>
-        <select value={formState.province} onChange={(e) => update('province', e.target.value)} required>
+        <select value={formState.province} onChange={(e) => update('province', e.target.value)} aria-label="Provincia" required>
           <option value="">Elegí tu provincia</option>
           {PROVINCES.map((province) => (
             <option key={province} value={province}>
@@ -712,7 +725,6 @@ export default function PerfumesPrevioPagoLanding() {
     ]);
     setCartOpen(true);
     setToast(getPostAddMessage(nextCount));
-    setTimeout(() => jumpTo('#pp-cart-anchor'), 120);
 
     // MercadoPago pide su script de seguridad al agregar al carrito, igual que
     // en el funnel de calzados: sin esto el link de pago puede fallar.
@@ -876,15 +888,6 @@ export default function PerfumesPrevioPagoLanding() {
         </p>
       </header>
 
-      <section className="pp-trust">
-        {TRUST_POINTS.map((point) => (
-          <div key={point.title} className="pp-trust-item">
-            <strong>{point.title}</strong>
-            <span>{point.body}</span>
-          </div>
-        ))}
-      </section>
-
       <main className="pp-main">
         <CatalogFilters
           gender={gender}
@@ -912,7 +915,14 @@ export default function PerfumesPrevioPagoLanding() {
           ) : null}
         </section>
 
-        <span id="pp-cart-anchor" aria-hidden="true" />
+        <section className="pp-trust">
+          {TRUST_POINTS.map((point) => (
+            <div key={point.title} className="pp-trust-item">
+              <strong>{point.title}</strong>
+              <span>{point.body}</span>
+            </div>
+          ))}
+        </section>
 
         {checkoutOpen ? (
           <section id="pp-checkout" className="pp-checkout-anchor" aria-label="Confirmar pedido">
@@ -950,9 +960,9 @@ export default function PerfumesPrevioPagoLanding() {
         onGoCheckout={() => {
           setCartOpen(false);
           setCheckoutOpen(true);
-          // Los filtros quedan sticky arriba (178px en celular): sin descontar
-          // esa altura, el título y el campo de nombre arrancan tapados y el
-          // primer casillero visible es el email. Se ancla el scroll al título.
+          // Los filtros quedan sticky arriba: sin descontar esa altura, el
+          // título y el campo de nombre arrancan tapados y el primer casillero
+          // visible es el email. Se ancla el scroll al título.
           setTimeout(() => {
             const filters = document.querySelector('.pp-filters');
             const offset = (filters ? filters.getBoundingClientRect().height : 0) + 12;

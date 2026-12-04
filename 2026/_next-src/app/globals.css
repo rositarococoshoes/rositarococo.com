@@ -3827,7 +3827,7 @@ label small,
   margin: 2px 0 0;
   max-width: 22ch;
   font-family: var(--font-serif), serif;
-  font-size: clamp(36px, 9vw, 58px);
+  font-size: clamp(30px, 8.4vw, 58px);
   line-height: 1.02;
   letter-spacing: -0.025em;
   font-weight: 700;
@@ -3836,7 +3836,7 @@ label small,
 }
 .pp-hero-lede {
   margin: 0;
-  max-width: 40ch;
+  max-width: 52ch;
   font-size: 16px;
   line-height: 1.5;
   color: var(--pp-muted);
@@ -3881,8 +3881,7 @@ label small,
   display: grid;
   gap: 8px;
   padding: 8px 20px 10px;
-  background: rgba(250, 246, 242, 0.97);
-  backdrop-filter: blur(10px);
+  background: var(--pp-bg);
   border-top: 1px solid var(--pp-line);
   border-bottom: 1px solid var(--pp-line);
 }
@@ -3991,7 +3990,7 @@ label small,
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 36px; height: 36px;
+  width: 44px; height: 44px;
   display: grid;
   place-items: center;
   font-size: 20px;
@@ -4294,6 +4293,8 @@ label small,
   transition: background-color 160ms ease;
 }
 .pp-cart-primary:hover { background: var(--pp-accent-deep); }
+.pp-cart.has-quick .pp-cart-toggle { padding-bottom: 8px; }
+.pp-cart-quick { min-height: 48px; margin: 0 18px 14px; padding: 13px; }
 .pp-cart-upsell {
   display: grid;
   gap: 2px;
@@ -4500,6 +4501,22 @@ label small,
   color: var(--pp-ink);
 }
 .pp-blocked-card p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--pp-muted); }
+
+@media (max-width: 559px) {
+  .pp-header { gap: 9px; padding: 18px 20px 16px; }
+  .pp-logo { max-width: 170px; }
+  .pp-hero-lede { max-width: none; font-size: 14px; }
+  .pp-hero-offer { font-size: 13px; }
+  .pp-filters { gap: 4px; padding: 6px 16px 8px; }
+  .pp-filter-block { grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 8px; }
+  .pp-filter-label { white-space: nowrap; }
+  .pp-gender-tabs { width: 100%; }
+  .pp-thumbs { grid-template-columns: repeat(auto-fill, 56px); padding: 8px 12px 10px; }
+}
+
+@media (max-width: 380px) {
+  .pp-gender-tab { font-size: 13px; }
+}
 
 @media (min-width: 560px) {
   .pp-card { flex-direction: row; }
