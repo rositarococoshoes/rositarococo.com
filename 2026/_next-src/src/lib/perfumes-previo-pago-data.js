@@ -66,12 +66,8 @@ export const FAMILY_LABEL = {
 };
 
 export const PAGE_COPY = {
-  title: 'Perfumes con pago online',
-  paymentRibbon: 'Tarjeta, MercadoPago o transferencia',
-  promoLine:
-    'Cada perfume con su precio. Llevás 2 y te descontamos $10.000, llevás 3 y te descontamos $18.000. ' +
-    'Transferencia con 10% OFF.',
-  shippingNote: 'Envío gratis a todo el país',
+  title: 'Encontrá tu perfume',
+  lede: 'Perfumes para mujer, hombre y unisex, con envío gratis a todo el país.',
   checkoutTitle: 'Casi listos. Completá tus datos',
   paymentLegend:
     'Elegí cómo querés pagar. Con tarjeta o saldo MercadoPago te redirigimos al link de pago seguro. ' +

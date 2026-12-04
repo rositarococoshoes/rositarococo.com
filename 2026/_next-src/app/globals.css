@@ -3814,98 +3814,51 @@ label small,
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 24px 20px 14px;
-  background: var(--pp-surface);
+  gap: 12px;
+  padding: 26px 20px 32px;
+  background:
+    radial-gradient(90% 70% at 50% 0%, #fbeaf1 0%, rgba(251, 234, 241, 0) 72%),
+    var(--pp-surface);
+  border-bottom: 1px solid var(--pp-line);
   text-align: center;
 }
-.pp-logo { width: 100%; max-width: 200px; height: auto; }
+.pp-logo { width: 100%; max-width: 190px; height: auto; }
 .pp-header-title {
-  margin: 0;
+  margin: 2px 0 0;
+  max-width: 22ch;
   font-family: var(--font-serif), serif;
-  font-size: 30px;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-size: clamp(36px, 9vw, 58px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
   font-weight: 700;
+  text-wrap: balance;
   color: var(--pp-ink);
 }
-.pp-ribbon {
+.pp-hero-lede {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.45;
+  max-width: 40ch;
+  font-size: 16px;
+  line-height: 1.5;
   color: var(--pp-muted);
 }
-
-/* --- Oferta y envío --- */
-.pp-promo-panel {
-  display: grid;
-  gap: 14px;
-  padding: 0 20px 20px;
-  background: var(--pp-surface);
-  border-bottom: 1px solid var(--pp-line);
-}
-.pp-shipping {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin: 0;
-  padding-top: 14px;
-  border-top: 1px solid var(--pp-line);
+.pp-hero-offer {
+  margin: 2px 0 0;
   font-size: 14px;
-  font-weight: 600;
-  color: var(--pp-cbu);
-}
-.pp-shipping-icon { font-size: 14px; line-height: 1; }
-.pp-promo-tiers {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding: 12px 0;
-  border-top: 1px solid var(--pp-line);
-  border-bottom: 1px solid var(--pp-line);
-}
-.pp-promo-tier {
-  display: grid;
-  gap: 2px;
-  padding: 0 8px;
-  text-align: center;
-}
-.pp-promo-tier + .pp-promo-tier { border-left: 1px solid var(--pp-line); }
-.pp-promo-tier-qty {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--pp-muted);
-}
-.pp-promo-tier-price {
-  font-family: var(--font-serif), serif;
-  font-size: 22px;
-  line-height: 1.15;
-  color: var(--pp-ink);
-}
-.pp-promo-tier-unit { font-size: 13px; color: var(--pp-muted); }
-.pp-promo-tier.is-featured .pp-promo-tier-qty,
-.pp-promo-tier.is-featured .pp-promo-tier-unit { color: var(--pp-accent); font-weight: 600; }
-.pp-promo-tier.is-featured .pp-promo-tier-price { color: var(--pp-accent); }
-.pp-cbu-note {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 600;
-  text-align: center;
-  color: var(--pp-cbu);
-}
-.pp-promo-note {
-  margin: 0 auto;
-  max-width: 58ch;
-  font-size: 13px;
   line-height: 1.55;
-  text-align: center;
-  color: var(--pp-muted);
+  color: var(--pp-ink);
+}
+.pp-hero-offer span { display: inline-block; }
+.pp-hero-offer strong {
+  font-weight: 600;
+  color: var(--pp-accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* --- Datos de confianza --- */
 .pp-trust {
   display: grid;
-  padding: 6px 20px 4px;
+  padding: 14px 20px 4px;
   background: var(--pp-bg);
 }
 .pp-trust-item {
@@ -3976,6 +3929,12 @@ label small,
   scrollbar-width: none;
 }
 .pp-family-chips::-webkit-scrollbar { display: none; }
+@media (max-width: 959px) {
+  .pp-family-chips {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  }
+}
 .pp-family-chip {
   flex: 0 0 auto;
   display: inline-flex;
@@ -4560,12 +4519,15 @@ label small,
     width: min(640px, 100vw);
     transform: translateX(-50%);
   }
+  .pp-filter-block { grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 12px; }
+  .pp-gender-tabs { width: 100%; }
 }
 
 @media (min-width: 960px) {
   .pp-shell { max-width: 940px; }
   .pp-trust-item { grid-template-columns: 190px 1fr; }
-  .pp-header-title { font-size: 34px; }
+  .pp-header { padding: 34px 24px 40px; }
+  .pp-filters { padding: 10px 20px 12px; }
 }
 
 /* --- Entrada del encabezado --- */
@@ -4577,7 +4539,7 @@ label small,
   .pp-header > * { animation: pp-rise 560ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
   .pp-header > *:nth-child(2) { animation-delay: 70ms; }
   .pp-header > *:nth-child(3) { animation-delay: 140ms; }
-  .pp-promo-panel { animation: pp-rise 560ms cubic-bezier(0.22, 0.61, 0.36, 1) 200ms both; }
+  .pp-header > *:nth-child(4) { animation-delay: 210ms; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pp-shell *,

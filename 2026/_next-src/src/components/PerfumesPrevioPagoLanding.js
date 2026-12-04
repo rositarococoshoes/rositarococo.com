@@ -869,38 +869,12 @@ export default function PerfumesPrevioPagoLanding() {
       <header className="pp-header">
         <img src={BRAND_LOGO_SRC} alt="Rosita Rococo" width="456" height="60" className="pp-logo" decoding="async" />
         <h1 className="pp-header-title">{PAGE_COPY.title}</h1>
-        <p className="pp-ribbon">{PAGE_COPY.paymentRibbon}</p>
-      </header>
-
-      <section className="pp-promo-panel" aria-label="Promociones y envío">
-        <p className="pp-shipping">
-          <span className="pp-shipping-icon" aria-hidden="true">✓</span>
-          Envío gratis a todo el país
+        <p className="pp-hero-lede">{PAGE_COPY.lede}</p>
+        <p className="pp-hero-offer">
+          <span>Llevá 2 y ahorrás <strong>{formatCurrency(discountFor(2))}</strong>.</span>{' '}
+          <span>Llevá 3 y ahorrás <strong>{formatCurrency(discountFor(3))}</strong>.</span>
         </p>
-
-        <div className="pp-promo-tiers">
-          {[1, 2, 3].map((count) => {
-            const off = discountFor(count);
-            const last = count === PRICING.maxItems;
-            return (
-              <div key={count} className={`pp-promo-tier${last ? ' is-featured' : ''}`}>
-                <span className="pp-promo-tier-qty">
-                  {count} {count === 1 ? 'perfume' : 'perfumes'}
-                </span>
-                <strong className="pp-promo-tier-price">
-                  {off ? `−${formatCurrency(off)}` : 'Precio pleno'}
-                </strong>
-                <span className="pp-promo-tier-unit">
-                  {off ? 'de descuento' : 'sin descuento'}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-
-        <p className="pp-cbu-note">Transferencia bancaria con 10% OFF adicional</p>
-        <p className="pp-promo-note">{PAGE_COPY.promoLine}</p>
-      </section>
+      </header>
 
       <section className="pp-trust">
         {TRUST_POINTS.map((point) => (
