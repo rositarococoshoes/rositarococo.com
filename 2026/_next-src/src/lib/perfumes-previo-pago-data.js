@@ -159,7 +159,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 112400,
     description:
-      'Bergamota, grosellas negras, limón, lima, hojas de violeta, jengibre · Rosa, iris, jazmín · Ambroxan, almizcle, sándalo, cedro Inspirado en Creed Silver Mountain Water.',
+      'Bergamota, grosellas negras, limón, lima, hojas de violeta, jengibre · Rosa, iris, jazmín · Ambroxan, almizcle, sándalo, cedro',
     images: [
     asset('armaf--club-de-nuit-sillage-1.webp'),
     asset('armaf--club-de-nuit-sillage-2.webp'),
@@ -203,7 +203,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 184000,
     description:
-      'Naranja, bergamota, limón · Frutas (tutti frutti) · Almizcle blanco, ámbar, vainilla Inspirado en Xerjoff Erba Pura (según reseñas).',
+      'Naranja, bergamota, limón · Frutas (tutti frutti) · Almizcle blanco, ámbar, vainilla',
     images: [
     asset('bharara--king-1.webp'),
     ],
@@ -224,7 +224,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 122700,
     description:
-      'Hoja de manzana, mandarina, osmanto · Magnolia, almizcle · Iris blanco Inspirado en Armani My Way (según reseñas).',
+      'Hoja de manzana, mandarina, osmanto · Magnolia, almizcle · Iris blanco',
     images: [
     asset('afnan--9am-pour-femme-1.webp'),
     asset('afnan--9am-pour-femme-2.webp'),
@@ -267,7 +267,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 71600,
     description:
-      'Hoja de tabaco, especias · Vainilla, cacao, haba tonka, flor de tabaco · Frutas secas, maderas Inspirado en Tom Ford Tobacco Vanille.',
+      'Hoja de tabaco, especias · Vainilla, cacao, haba tonka, flor de tabaco · Frutas secas, maderas',
     images: [
     asset('maison-alhambra--eternal-touch-1.webp'),
     ],
@@ -288,7 +288,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 71600,
     description:
-      'Canela, pimienta, limón · Lavanda, salvia esclarea, pachulí · Vainilla, ámbar, cedro Inspirado en JPG Ultra Male.',
+      'Canela, pimienta, limón · Lavanda, salvia esclarea, pachulí · Vainilla, ámbar, cedro',
     images: [
     asset('maison-alhambra--glacier-ultra-1.webp'),
     ],
@@ -330,7 +330,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 132800,
     description:
-      'Pomelo, limón, menta, pimienta rosa, cilantro · Jengibre, nuez moscada, jazmín, melón · Incienso, ámbar, cedro, sándalo, pachulí, labdanum Inspirado en Bleu de Chanel (según reseñas).',
+      'Pomelo, limón, menta, pimienta rosa, cilantro · Jengibre, nuez moscada, jazmín, melón · Incienso, ámbar, cedro, sándalo, pachulí, labdanum',
     images: [
     asset('armaf--club-de-nuit-iconic-1.webp'),
     ],
@@ -372,7 +372,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 71600,
     description:
-      'Azafrán, almendra · Maderas, cedro, jazmín egipcio · Maderas, ámbar gris, almizcle Inspirado en MFK Baccarat Rouge 540 Extrait.',
+      'Azafrán, almendra · Maderas, cedro, jazmín egipcio · Maderas, ámbar gris, almizcle',
     images: [
     asset('maison-alhambra--la-rouge-baroque-extreme-1.webp'),
     ],
@@ -393,7 +393,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 71600,
     description:
-      'Grosella negra, pera · Jazmín, azahar · Praliné, vainilla, pachulí, haba tonka Inspirado en Lancôme La Vie Est Belle Intensément.',
+      'Grosella negra, pera · Jazmín, azahar · Praliné, vainilla, pachulí, haba tonka',
     images: [
     asset('maison-alhambra--la-vivacite-intensa-1.webp'),
     ],
@@ -414,7 +414,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 112400,
     description:
-      'Canela, lavanda, mandarina · Iris, benjuí, ciprés, mahonial · Vainilla, haba tonka, incienso, ámbar, cedro, pachulí Inspirado en Celine Black Tie.',
+      'Canela, lavanda, mandarina · Iris, benjuí, ciprés, mahonial · Vainilla, haba tonka, incienso, ámbar, cedro, pachulí',
     images: [
     asset('lattafa--his-confession-1.webp'),
     ],
@@ -435,7 +435,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 92000,
     description:
-      'Pimienta rosa, pomelo, yuzu · Hoja de violeta, notas marinas · Ámbar, amberwood, madera de guayaco Inspirado en Armani Stronger With You / Invictus Aqua (reseñas).',
+      'Pimienta rosa, pomelo, yuzu · Hoja de violeta, notas marinas · Ámbar, amberwood, madera de guayaco',
     images: [
     asset('armaf--odyssey-homme-white-edition-1.webp'),
     ],
@@ -456,7 +456,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 132800,
     description:
-      'Mandarina, limón, bergamota · Cedro · Sándalo, ámbar Inspirado en Bvlgari Tygar.',
+      'Mandarina, limón, bergamota · Cedro · Sándalo, ámbar',
     images: [
     asset('lattafa-pride--pisa-1.webp'),
     asset('lattafa-pride--pisa-2.webp'),
@@ -478,7 +478,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 71600,
     description:
-      'Grosella negra, bergamota, manzana, piña · Rosa, abedul seco, jazmín marroquí, pachulí · Musgo de roble, almizcle, ámbar gris, vainilla Inspirado en estilo Creed Aventus (piña).',
+      'Grosella negra, bergamota, manzana, piña · Rosa, abedul seco, jazmín marroquí, pachulí · Musgo de roble, almizcle, ámbar gris, vainilla',
     images: [
     asset('rave-lattafa--now-1.webp'),
     ],
@@ -499,7 +499,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 102200,
     description:
-      'Salvia, mandarina, naranja, azafrán · Caramelo, haba tonka, tagetes (marigold) · Vetiver, cedro, ambroxan Inspirado en JPG Scandal Pour Homme.',
+      'Salvia, mandarina, naranja, azafrán · Caramelo, haba tonka, tagetes (marigold) · Vetiver, cedro, ambroxan',
     images: [
     asset('armaf--odyssey-mandarin-sky-1.webp'),
     ],
@@ -520,7 +520,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 92000,
     description:
-      'Frutilla, frambuesa, geranio, durazno, bergamota · Caramelo, jazmín, maracuyá · Pachulí, almizcle, ámbar Inspirado en Burberry Her (según reseñas).',
+      'Frutilla, frambuesa, geranio, durazno, bergamota · Caramelo, jazmín, maracuyá · Pachulí, almizcle, ámbar',
     images: [
     asset('armaf--odyssey-candee-1.webp'),
     ],
@@ -541,7 +541,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 132800,
     description:
-      'Melón cantalupo, melón, algas, sal, manzana Granny Smith, pera, ciruela · Notas acuáticas, nenúfar, musgo de roble, incienso · Almizcle, azúcar, ámbar, cedro Inspirado en Le Sel d\'Issey (según reseñas).',
+      'Melón cantalupo, melón, algas, sal, manzana Granny Smith, pera, ciruela · Notas acuáticas, nenúfar, musgo de roble, incienso · Almizcle, azúcar, ámbar, cedro',
     images: [
     asset('armaf--odyssey-ba-ha-mas-bahamas-1.webp'),
     ],
@@ -562,7 +562,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 102200,
     description:
-      'Pie de limón (lemon meringue) · Neroli · Vainilla Inspirado en D&G Devotion (según reseñas).',
+      'Pie de limón (lemon meringue) · Neroli · Vainilla',
     images: [
     asset('lattafa--victoria-1.webp'),
     ],
@@ -604,7 +604,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 163500,
     description:
-      'Hoja de higo, agua de coco, jengibre · Coco, higo, menta · Haba tonka, almizcle, sándalo Inspirado en JPG Le Beau Paradise Garden.',
+      'Hoja de higo, agua de coco, jengibre · Coco, higo, menta · Haba tonka, almizcle, sándalo',
     images: [
     asset('rasasi--hawas-tropical-1.webp'),
     ],
@@ -667,7 +667,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 163500,
     description:
-      'Jengibre, bergamota, mandarina · Té verde, canela, neroli · Almizcle, notas amaderadas, ámbar Inspirado en Louis Vuitton Imagination (según reseñas).',
+      'Jengibre, bergamota, mandarina · Té verde, canela, neroli · Almizcle, notas amaderadas, ámbar',
     images: [
     asset('rasasi--hawas-for-him-kobra-1.webp'),
     ],
@@ -709,7 +709,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 102200,
     description:
-      'Manzana, bergamota, limón, canela · Notas acuáticas, ciruela, azahar, cardamomo · Ámbar gris, almizcle, madera a la deriva, pachulí Inspirado en Invictus Aqua (según reseñas).',
+      'Manzana, bergamota, limón, canela · Notas acuáticas, ciruela, azahar, cardamomo · Ámbar gris, almizcle, madera a la deriva, pachulí',
     images: [
     asset('rasasi--hawas-for-him-original-1.webp'),
     ],
@@ -772,7 +772,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 122700,
     description:
-      'Menta, bergamota, artemisa · Chocolate negro, lavanda, benjuí · Vainilla, haba tonka, almizcle blanco Inspirado en JPG Le Male Elixir (según reseñas).',
+      'Menta, bergamota, artemisa · Chocolate negro, lavanda, benjuí · Vainilla, haba tonka, almizcle blanco',
     images: [
     asset('rasasi--hawas-elixir-1.webp'),
     ],
@@ -793,7 +793,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 102200,
     description:
-      'Lichi, bergamota, pera, pistacho · Rosa, incienso · Vainilla, ámbar, almizcle, notas amaderadas Inspirado en Parfums de Marly Delina La Rosée.',
+      'Lichi, bergamota, pera, pistacho · Rosa, incienso · Vainilla, ámbar, almizcle, notas amaderadas',
     images: [
     asset('rasasi--hawas-for-her-eclat-1.webp'),
     ],
@@ -856,7 +856,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 122700,
     description:
-      'Pera, pomelo rosa, mandarina, bergamota · Azahar, manzana, cedro · Almizcle, ámbar, vainilla Inspirado en Ex Nihilo Blue Talisman (según reseñas).',
+      'Pera, pomelo rosa, mandarina, bergamota · Azahar, manzana, cedro · Almizcle, ámbar, vainilla',
     images: [
     asset('afnan--turathi-electric-1.webp'),
     ],
@@ -919,7 +919,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 102200,
     description:
-      'Piña, pomelo, bergamota · Pachulí, cedro, jazmín · Musgo de roble, notas amaderadas, ámbar Inspirado en Nishane Hacivat (según reseñas).',
+      'Piña, pomelo, bergamota · Pachulí, cedro, jazmín · Musgo de roble, notas amaderadas, ámbar',
     images: [
     asset('rasasi--hawas-black-for-him-1.webp'),
     ],
@@ -961,7 +961,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 112400,
     description:
-      'Manzana, canela, lavanda silvestre, bergamota · Azahar, lirio de los valles · Vainilla, haba tonka, ámbar, pachulí Inspirado en JPG Ultra Male (según reseñas).',
+      'Manzana, canela, lavanda silvestre, bergamota · Azahar, lirio de los valles · Vainilla, haba tonka, ámbar, pachulí',
     images: [
     asset('afnan--9pm-1.webp'),
     ],
@@ -1172,7 +1172,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 81700,
     description:
-      'Pimienta negra, tabaco, piña · Pachulí, café, iris · Vainilla, ámbar, maderas secas, benjuí, labdanum Inspirado en Dior Sauvage Elixir (según reseñas).',
+      'Pimienta negra, tabaco, piña · Pachulí, café, iris · Vainilla, ámbar, maderas secas, benjuí, labdanum',
     images: [
     asset('lattafa--asad-1.webp'),
     ],
@@ -1193,7 +1193,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 102200,
     description:
-      'Naranja, bergamota, pomelo, durazno · Rosa, jazmín, geranio, lichi · Pachulí, almizcle, vainilla, vetiver Inspirado en Chanel Coco Mademoiselle (inspiración).',
+      'Naranja, bergamota, pomelo, durazno · Rosa, jazmín, geranio, lichi · Pachulí, almizcle, vainilla, vetiver',
     images: [
     asset('armaf--club-de-nuit-woman-1.webp'),
     ],
@@ -1214,7 +1214,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 143100,
     description:
-      'Bergamota, pimienta rosa, azahar, jazmín · Lavanda, elemi, geranio, vetiver, azafrán, marigold · Ambroxan, ámbar, cedro, pachulí, labdanum Inspirado en Aventus + Sauvage (según reseñas).',
+      'Bergamota, pimienta rosa, azahar, jazmín · Lavanda, elemi, geranio, vetiver, azafrán, marigold · Ambroxan, ámbar, cedro, pachulí, labdanum',
     images: [
     asset('armaf--club-de-nuit-urban-man-elixir-1.webp'),
     ],
@@ -1235,7 +1235,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 132800,
     description:
-      'Azafrán, jazmín · Amberwood, ámbar gris · Resina de abeto, cedro Inspirado en MFK Baccarat Rouge 540 (según reseñas).',
+      'Azafrán, jazmín · Amberwood, ámbar gris · Resina de abeto, cedro',
     images: [
     asset('armaf--club-de-nuit-untold-1.webp'),
     ],
@@ -1277,7 +1277,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 163500,
     description:
-      'Piña, limón, bergamota, caramelo, pimienta rosa, pera, pimienta negra · Musgo de roble, maderas blancas, jazmín, lirio de los valles, anís · Ambroxan, almizcle blanco, cedro, pachulí, cuero, ámbar, vainilla Inspirado en Aventus Absolu (según reseñas).',
+      'Piña, limón, bergamota, caramelo, pimienta rosa, pera, pimienta negra · Musgo de roble, maderas blancas, jazmín, lirio de los valles, anís · Ambroxan, almizcle blanco, cedro, pachulí, cuero, ámbar, vainilla',
     images: [
     asset('armaf--club-de-nuit-precieux-i-1.webp'),
     ],
@@ -1340,7 +1340,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 122700,
     description:
-      'Lavanda, vainilla · Cacao, jengibre · Vainilla absoluta Inspirado en Burberry Goddess (según reseñas).',
+      'Lavanda, vainilla · Cacao, jengibre · Vainilla absoluta',
     images: [
     asset('armaf--club-de-nuit-lionheart-woman-1.webp'),
     ],
@@ -1361,7 +1361,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 143100,
     description:
-      'Lavanda, menta · Benjuí, vainilla · Miel, haba tonka, tabaco Inspirado en JPG Le Male Elixir (según reseñas).',
+      'Lavanda, menta · Benjuí, vainilla · Miel, haba tonka, tabaco',
     images: [
     asset('armaf--club-de-nuit-lionheart-man-1.webp'),
     ],
@@ -1382,7 +1382,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 102200,
     description:
-      'Rosa, azafrán, geranio · Nuez moscada, pimienta, violeta, alcaravea · Pachulí, vainilla, oud, ámbar Inspirado en Tom Ford Noir de Noir (según reseñas).',
+      'Rosa, azafrán, geranio · Nuez moscada, pimienta, violeta, alcaravea · Pachulí, vainilla, oud, ámbar',
     images: [
     asset('armaf--club-de-nuit-intense-woman-1.webp'),
     ],
@@ -1403,7 +1403,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 122700,
     description:
-      'Limón, piña, grosella negra, bergamota, manzana · Abedul, jazmín, rosa · Almizcle, ámbar gris, pachulí, vainilla Inspirado en Creed Aventus (según reseñas).',
+      'Limón, piña, grosella negra, bergamota, manzana · Abedul, jazmín, rosa · Almizcle, ámbar gris, pachulí, vainilla',
     images: [
     asset('armaf--club-de-nuit-intense-man-edt-1.webp'),
     ],
@@ -1424,7 +1424,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 132800,
     description:
-      'Lichi, bergamota, pimienta rosa · Orris (raíz de lirio) · Praliné, sándalo, ambroxan Inspirado en Creed Queen of Silk (según reseñas).',
+      'Lichi, bergamota, pimienta rosa · Orris (raíz de lirio) · Praliné, sándalo, ambroxan',
     images: [
     asset('armaf--club-de-nuit-maleka-1.webp'),
     ],
@@ -1445,7 +1445,7 @@ export const PRODUCTS = [
     /** Precio final por transferencia bancaria (10% menos). */
     cbuPrice: 92000,
     description:
-      'Cardamomo, canela y jengibre · Praliné, frutas confitadas y flores blancas · Café, vainilla, haba tonka, benzoin y almizcle Inspirado en Kilian Angels\' Share.',
+      'Cardamomo, canela y jengibre · Praliné, frutas confitadas y flores blancas · Café, vainilla, haba tonka, benzoin y almizcle',
     images: [
     asset('lattafa--khamrah-qahwa-1.webp'),
     ],

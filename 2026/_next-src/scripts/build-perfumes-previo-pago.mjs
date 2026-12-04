@@ -203,14 +203,11 @@ function familyOf(text) {
 /** Arma la descripción corta que va bajo el nombre en la tarjeta. */
 /**
  * Descripción para la tarjeta: las tres pirámides de notas separadas por puntos
- * (salida · corazón · fondo) y, si el Excel la trae, la fragancia de referencia
- * como frase propia.
+ * (salida · corazón · fondo). La fragancia de referencia del Excel queda en el
+ * campo `similar` y no se publica en la tarjeta.
  */
-function descriptionOf({ top, heart, base, similar }) {
-  const notes = [top, heart, base].map(clean).filter(Boolean).join(' · ');
-  const ref = clean(similar);
-  const refText = ref && !ref.startsWith('—') ? ` Inspirado en ${ref.replace(/^≈\s*/, '')}.` : '';
-  return notes + refText;
+function descriptionOf({ top, heart, base }) {
+  return [top, heart, base].map(clean).filter(Boolean).join(' · ');
 }
 
 // ---------------------------------------------------------------- main
