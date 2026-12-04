@@ -64,7 +64,7 @@ function CatalogFilters({ gender, onGender, family, onFamily, shown }) {
     <div className="pp-filters">
       <div className="pp-filter-block">
         <span className="pp-filter-label">Para</span>
-        <div className="pp-gender-tabs" role="tablist" aria-label="Filtrar por género">
+        <div className="pp-gender-tabs" role="tablist" aria-label="Filtrar por género de perfume">
           {GENDERS.map((entry) => (
             <button
               key={entry.id}

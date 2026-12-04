@@ -1454,7 +1454,7 @@ export const PRODUCT_BY_ID = new Map(PRODUCTS.map((p) => [p.id, p]));
 export const TRUST_POINTS = [
   {
     title: `${PRODUCTS.length} perfumes`,
-    body: 'Armaf, Afnan, Lattafa, Rasasi y más, con sus notas de salida, corazón y fondo.',
+    body: 'Armaf, Afnan, Lattafa, Rasasi y otras marcas, con notas de salida, corazón y fondo.',
   },
   {
     title: 'Pagá como quieras',

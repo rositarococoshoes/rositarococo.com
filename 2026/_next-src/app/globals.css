@@ -3817,7 +3817,7 @@ label small,
   gap: 12px;
   padding: 26px 20px 32px;
   background:
-    radial-gradient(90% 70% at 50% 0%, #fbeaf1 0%, rgba(251, 234, 241, 0) 72%),
+    radial-gradient(90% 70% at 50% 0%, #fbeaf2 0%, rgba(251, 234, 242, 0) 72%),
     var(--pp-surface);
   border-bottom: 1px solid var(--pp-line);
   text-align: center;
