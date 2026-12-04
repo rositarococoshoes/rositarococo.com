@@ -29,7 +29,6 @@ import {
   describeCart,
   formatOrderDetails,
   getCbuRoute,
-  getDiscountLabel,
   getHeadline,
   getPostAddMessage,
   getUpsell,
@@ -218,15 +217,11 @@ function PerfumeCard({ product, onAdd, cartLocked, priority }) {
           <span className="pp-card-brand">{product.brand}</span>
         </div>
 
-        <div className="pp-card-chips">
-          <span className={`pp-chip pp-chip-gender is-${product.gender}`}>
-            {GENDER_LABEL[product.gender]}
-          </span>
-          <span className="pp-chip pp-chip-family">{FAMILY_LABEL[product.family]}</span>
-          {product.presentation ? (
-            <span className="pp-chip pp-chip-size">{product.presentation}</span>
-          ) : null}
-        </div>
+        <p className="pp-card-meta">
+          {[GENDER_LABEL[product.gender], FAMILY_LABEL[product.family], product.presentation]
+            .filter(Boolean)
+            .join(' · ')}
+        </p>
 
         <p className="pp-card-notes">{product.description}</p>
 
@@ -266,10 +261,6 @@ function PerfumeCard({ product, onAdd, cartLocked, priority }) {
             })}
           </ul>
 
-          <p className="pp-card-discount-note">
-            Descuento fijo sobre el total: {formatCurrency(PRICING.cartDiscounts[2])} con 2 perfumes,{' '}
-            {formatCurrency(PRICING.cartDiscounts[3])} con 3.
-          </p>
         </div>
 
         <div className="pp-card-actions">
@@ -306,7 +297,7 @@ function CartPanel({
   const cbu = paymentMethod === 'cbu';
 
   return (
-    <div className={`pp-cart ${expanded ? 'is-open' : ''} ${cartEntries.length ? 'has-items' : ''}`}>
+    <div className={`pp-cart ${expanded ? 'is-open' : ''}`}>
       <button
         type="button"
         className="pp-cart-toggle"
@@ -315,17 +306,28 @@ function CartPanel({
       >
         <div className="pp-cart-top">
           <div className="pp-cart-context">
-            <span className="pp-tag pp-tag-primary">Pago online</span>
-            <span className="pp-tag pp-tag-accent">Envío gratis</span>
-            {cbu ? <span className="pp-tag pp-tag-cbu">−10% CBU</span> : null}
-            {discount ? <span className="pp-tag pp-tag-off">{getDiscountLabel(cartEntries.length)}</span> : null}
+            <span className="pp-cart-context-title">
+              {cartEntries.length
+                ? `${cartEntries.length} ${cartEntries.length === 1 ? 'perfume' : 'perfumes'}`
+                : 'Tu pedido'}
+            </span>
+            <span className="pp-cart-context-sub">
+              {cartEntries.length
+                ? `Envío gratis${cbu ? ' · 10% OFF por transferencia' : ''}`
+                : 'Elegí un perfume para empezar'}
+            </span>
           </div>
-          <span className="pp-cart-arrow" aria-hidden="true">
-            {expanded ? '▾' : '▴'}
+          <span className="pp-cart-top-right">
+            {cartEntries.length ? (
+              <span className="pp-cart-top-total">{formatCurrency(total)}</span>
+            ) : null}
+            <span className="pp-cart-arrow" aria-hidden="true">
+              {expanded ? '▾' : '▴'}
+            </span>
           </span>
         </div>
 
-        <div className="pp-cart-bottom">
+        {cartEntries.length ? (
           <div className="pp-tier-rail">
             {[1, 2, 3].map((count) => {
               const active = cartEntries.length === count;
@@ -333,12 +335,12 @@ function CartPanel({
               return (
                 <span key={count} className={`pp-tier${active ? ' is-active' : ''}`}>
                   <small>{count === 1 ? '1 perfume' : `${count} perfumes`}</small>
-                  <strong>{off ? `−${formatCurrency(off)}` : 'Sin dto.'}</strong>
+                  <strong>{off ? `−${formatCurrency(off)}` : 'Sin descuento'}</strong>
                 </span>
               );
             })}
           </div>
-        </div>
+        ) : null}
       </button>
 
       {expanded ? (
@@ -463,7 +465,7 @@ function CheckoutForm({
               <span className="pp-recap-name">{item.product?.name || item.productId}</span>
               <span className="pp-recap-brand">{item.product?.brand}</span>
               <span className="pp-recap-price">
-                {item.product ? formatCurrency(priceOf(item.product, formState.paymentMethod || 'tarjeta')) : '—'}
+                {item.product ? formatCurrency(priceOf(item.product, formState.paymentMethod || 'tarjeta')) : 'Sin precio'}
               </span>
             </div>
           ))}
@@ -865,11 +867,9 @@ export default function PerfumesPrevioPagoLanding() {
   return (
     <div className="pp-shell">
       <header className="pp-header">
-        <img src={BRAND_LOGO_SRC} alt="Rosita Rococo" width="260" height="88" className="pp-logo" decoding="async" />
+        <img src={BRAND_LOGO_SRC} alt="Rosita Rococo" width="456" height="60" className="pp-logo" decoding="async" />
         <h1 className="pp-header-title">{PAGE_COPY.title}</h1>
-        <p className="pp-ribbon">
-          {PAGE_COPY.paymentRibbon} · {PAGE_COPY.shippingNote}
-        </p>
+        <p className="pp-ribbon">{PAGE_COPY.paymentRibbon}</p>
       </header>
 
       <section className="pp-promo-panel" aria-label="Promociones y envío">
@@ -892,9 +892,6 @@ export default function PerfumesPrevioPagoLanding() {
                 </strong>
                 <span className="pp-promo-tier-unit">
                   {off ? 'de descuento' : 'sin descuento'}
-                </span>
-                <span className={`pp-promo-tier-flag${last ? '' : ' is-hidden'}`} aria-hidden="true">
-                  {last ? 'Mejor precio' : '·'}
                 </span>
               </div>
             );
@@ -1001,18 +998,6 @@ export default function PerfumesPrevioPagoLanding() {
         </div>
       ) : null}
 
-      {cart.length > 0 && !cartOpen && !checkoutOpen ? (
-        <button
-          type="button"
-          className="pp-floating-cta"
-          onClick={() => {
-            setCartOpen(true);
-            setTimeout(() => jumpTo('#pp-cart-anchor'), 80);
-          }}
-        >
-          Ver pedido ({cart.length}) · {formatCurrency(total)} →
-        </button>
-      ) : null}
     </div>
   );
 }
