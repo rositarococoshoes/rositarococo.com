@@ -298,6 +298,7 @@ function CartPanel({
   onRemove,
   onGoCheckout,
   onContinue,
+  checkoutHidden,
 }) {
   const cbu = paymentMethod === 'cbu';
 
@@ -305,7 +306,7 @@ function CartPanel({
   if (!expanded && !cartEntries.length) return null;
 
   return (
-    <div className={`pp-cart ${expanded ? 'is-open' : ''}${!expanded && cartEntries.length ? ' has-quick' : ''}`}>
+    <div className={`pp-cart ${expanded ? 'is-open' : ''}${!expanded && cartEntries.length ? ' has-quick' : ''}${!expanded && checkoutHidden ? ' is-checkout-hidden' : ''}`}>
       <button
         type="button"
         className="pp-cart-toggle"
@@ -664,6 +665,7 @@ export default function PerfumesPrevioPagoLanding() {
   const [family, setFamily] = useState('todos');
   const [formState, setFormState] = useState(EMPTY_FORM);
   const [featuredId, setFeaturedId] = useState(null);
+  const [checkoutInView, setCheckoutInView] = useState(false);
 
   const mpScriptLoaded = useRef(false);
 
@@ -694,6 +696,21 @@ export default function PerfumesPrevioPagoLanding() {
     const timeout = window.setTimeout(() => setToast(''), 3200);
     return () => window.clearTimeout(timeout);
   }, [toast]);
+
+  useEffect(() => {
+    if (!checkoutOpen) {
+      setCheckoutInView(false);
+      return undefined;
+    }
+    const node = document.querySelector('#pp-checkout');
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setCheckoutInView(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver((entries) => setCheckoutInView(entries[0].isIntersecting));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [checkoutOpen]);
 
   const visibleProducts = useMemo(
     () =>
@@ -999,6 +1016,7 @@ export default function PerfumesPrevioPagoLanding() {
         paymentMethod={formState.paymentMethod}
         expanded={cartOpen}
         setExpanded={setCartOpen}
+        checkoutHidden={checkoutInView}
         onRemove={removeItem}
         onContinue={() => {
           setCartOpen(false);
