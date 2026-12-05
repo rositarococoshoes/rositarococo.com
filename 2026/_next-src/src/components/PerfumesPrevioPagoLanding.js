@@ -726,6 +726,19 @@ export default function PerfumesPrevioPagoLanding() {
     setCartOpen(true);
     setToast(getPostAddMessage(nextCount));
 
+    if (typeof window.fbq === 'function') {
+      const price = priceOf(product, 'tarjeta');
+      window.fbq('track', 'AddToCart', {
+        content_ids: [product.id],
+        content_name: product.name,
+        content_type: 'product',
+        contents: [{ id: product.id, quantity: 1, item_price: price }],
+        value: price,
+        currency: 'ARS',
+        num_items: nextCount,
+      });
+    }
+
     // MercadoPago pide su script de seguridad al agregar al carrito, igual que
     // en el funnel de calzados: sin esto el link de pago puede fallar.
     if (!mpScriptLoaded.current) {
@@ -837,11 +850,18 @@ export default function PerfumesPrevioPagoLanding() {
 
     try {
       if (typeof window.fbq === 'function') {
+        const contents = cart.map((item) => ({
+          id: item.productId,
+          quantity: 1,
+          item_price: priceOf(item.product, formState.paymentMethod || 'tarjeta'),
+        }));
         window.fbq('track', 'InitiateCheckout', {
+          content_ids: contents.map((item) => item.id),
+          contents,
+          content_type: 'product',
           currency: 'ARS',
           value: total,
           num_items: cart.length,
-          content_type: 'product',
         });
       }
 
