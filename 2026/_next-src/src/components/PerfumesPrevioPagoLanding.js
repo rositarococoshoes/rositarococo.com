@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import {
   BANK_DETAILS,
@@ -35,8 +35,13 @@ import {
 } from '@/src/lib/perfumes-previo-pago-utils';
 import { isBlockedWhatsappNumber, isValidWhatsappInput } from '@/src/lib/funnel-utils';
 import { generateFBC, generateFBP } from '@/src/lib/facebook-tracking';
+import { findAdProduct, normalizeAdName } from '@/src/lib/perfumes-previo-pago-ad';
 
 const formatCurrency = (value) => `$${value.toLocaleString('es-AR')}`;
+
+// Corre antes de hidratar: si el nombre del anuncio coincide con una ficha,
+// la pone primera sin esperar a React (evita el salto de orden al cargar).
+const AD_FEATURED_SCRIPT = `(function(){try{var p=new URLSearchParams(location.search);var ad=(p.get('ad')||p.get('utm_ad')||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').replace(/-(copia|copy|test|prueba|video|reel|stories|story|estatico|estatica|v\\d+)$/,'');if(!ad)return;var cards=document.querySelectorAll('.pp-card[data-slug]');for(var i=0;i<cards.length;i++){var s=cards[i].getAttribute('data-slug');if(s&&(ad===s||ad.endsWith('-'+s))){cards[i].style.order='-1';var img=cards[i].querySelector('.pp-gallery-image');if(img){img.loading='eager';img.fetchPriority='high';}return;}}}catch(e){}})();`;
 
 const EMPTY_FORM = {
   name: '',
@@ -208,7 +213,7 @@ function PerfumeGallery({ product, priority }) {
 
 function PerfumeCard({ product, onAdd, cartLocked, priority }) {
   return (
-    <article className="pp-card" id={`pp-${product.id}`}>
+    <article className="pp-card" id={`pp-${product.id}`} data-slug={normalizeAdName(product.id)}>
       <PerfumeGallery product={product} priority={priority} />
 
       <div className="pp-card-body">
@@ -658,8 +663,18 @@ export default function PerfumesPrevioPagoLanding() {
   const [gender, setGender] = useState('todos');
   const [family, setFamily] = useState('todos');
   const [formState, setFormState] = useState(EMPTY_FORM);
+  const [featuredId, setFeaturedId] = useState(null);
 
   const mpScriptLoaded = useRef(false);
+
+  useLayoutEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const adName = params.get('ad') || params.get('utm_ad') || '';
+    if (!adName) return;
+    const featured = findAdProduct(PRODUCTS, adName);
+    if (featured) setFeaturedId(featured.id);
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -687,6 +702,16 @@ export default function PerfumesPrevioPagoLanding() {
       ),
     [gender, family],
   );
+
+  const orderedProducts = useMemo(() => {
+    if (!featuredId) return visibleProducts;
+    const index = visibleProducts.findIndex((product) => product.id === featuredId);
+    if (index <= 0) return visibleProducts;
+    const next = [...visibleProducts];
+    const [featured] = next.splice(index, 1);
+    next.unshift(featured);
+    return next;
+  }, [visibleProducts, featuredId]);
 
   const cartEntries = useMemo(
     () => cart.map((item) => ({ ...item, product: PRODUCTS.find((p) => p.id === item.productId) })),
@@ -918,7 +943,7 @@ export default function PerfumesPrevioPagoLanding() {
         />
 
         <section className="pp-list" aria-label="Perfumes disponibles">
-          {visibleProducts.map((product, index) => (
+          {orderedProducts.map((product, index) => (
             <PerfumeCard
               key={product.id}
               product={product}
@@ -934,6 +959,8 @@ export default function PerfumesPrevioPagoLanding() {
             </p>
           ) : null}
         </section>
+
+        <script dangerouslySetInnerHTML={{ __html: AD_FEATURED_SCRIPT }} />
 
         <section className="pp-trust">
           {TRUST_POINTS.map((point) => (
