@@ -3840,14 +3840,16 @@ label small,
   font-size: 16px;
   line-height: 1.5;
   color: var(--pp-muted);
+  text-wrap: balance;
 }
 .pp-hero-offer {
   margin: 2px 0 0;
   font-size: 14px;
   line-height: 1.55;
   color: var(--pp-ink);
+  text-wrap: balance;
 }
-.pp-hero-offer span { display: inline-block; }
+.pp-hero-offer span { display: inline-block; white-space: nowrap; }
 .pp-hero-offer strong {
   font-weight: 600;
   color: var(--pp-accent);
@@ -4510,10 +4512,10 @@ label small,
 .pp-blocked-card p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--pp-muted); }
 
 @media (max-width: 559px) {
-  .pp-header { gap: 9px; padding: 18px 20px 16px; }
+  .pp-header { gap: 10px; padding: 18px 20px 14px; }
   .pp-logo { max-width: 170px; }
-  .pp-hero-lede { max-width: none; font-size: 14px; }
-  .pp-hero-offer { font-size: 13px; }
+  .pp-hero-lede { max-width: 300px; margin-top: 3px; font-size: 14px; }
+  .pp-hero-offer { margin-top: 3px; font-size: 13px; }
   .pp-filters { gap: 4px; padding: 6px 16px 8px; }
   .pp-filter-block { grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 8px; }
   .pp-filter-label { white-space: nowrap; }
