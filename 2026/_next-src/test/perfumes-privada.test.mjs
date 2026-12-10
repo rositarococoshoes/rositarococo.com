@@ -109,4 +109,8 @@ test('la landing destaca el 3 x 2', () => {
     'utf8',
   );
   assert.match(source, /3 x 2/, 'la promo de 3 tiene que mostrarse como 3 x 2');
+  // El desglose tiene que mostrar la cuenta de cada descuento, no solo el monto.
+  assert.match(source, /Promo 3 x 2: te ahorrás 1 perfume/);
+  assert.match(source, /pagás 2 de 3/);
+  assert.match(source, /Por transferencia cada uno baja de/);
 });

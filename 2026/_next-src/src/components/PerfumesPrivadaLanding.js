@@ -303,6 +303,9 @@ function CartPanel({
   checkoutHidden,
 }) {
   const cbu = paymentMethod === 'cbu';
+  const count = cartEntries.length;
+  const tarjetaUnit = count ? (subtotal + cbuSavings) / count : 0;
+  const cbuUnit = tarjetaUnit - (count ? cbuSavings / count : 0);
 
   // Sin items no hay nada que mostrar: el carrito aparece al agregar el primero.
   if (!expanded && !cartEntries.length) return null;
@@ -406,26 +409,37 @@ function CartPanel({
           {cartEntries.length ? (
             <div className="pp-cart-total">
               <div className="pp-cart-total-line is-sub">
-                <span>{cbuSavings > 0 ? 'Subtotal si pagás con tarjeta' : 'Subtotal'}</span>
+                <span>
+                  {cbuSavings > 0
+                    ? `Si pagás con tarjeta: ${count} × ${formatCurrency(tarjetaUnit)}`
+                    : `Subtotal: ${count} × ${formatCurrency(tarjetaUnit)}`}
+                </span>
                 <strong>{formatCurrency(subtotal + cbuSavings)}</strong>
               </div>
               {cbuSavings > 0 ? (
                 <div className="pp-cart-total-line is-discount">
-                  <span>10% OFF por transferencia</span>
+                  <span>
+                    Por transferencia cada uno baja de {formatCurrency(tarjetaUnit)} a{' '}
+                    {formatCurrency(cbuUnit)}
+                  </span>
                   <strong>−{formatCurrency(cbuSavings)}</strong>
                 </div>
               ) : null}
               {discount ? (
                 <div className="pp-cart-total-line is-discount">
                   <span>
-                    Descuento por {cartEntries.length}{' '}
-                    {cartEntries.length === 1 ? 'perfume' : 'perfumes'}
+                    {count === 3
+                      ? 'Promo 3 x 2: te ahorrás 1 perfume'
+                      : `Promo por ${count} perfumes`}
                   </span>
                   <strong>−{formatCurrency(discount)}</strong>
                 </div>
               ) : null}
               <div className="pp-cart-total-line is-final">
-                <span>{cbuSavings > 0 ? 'Total por transferencia' : 'Total a pagar'}</span>
+                <span>
+                  {cbuSavings > 0 ? 'Total por transferencia' : 'Total a pagar'}
+                  {count === 3 ? ' — pagás 2 de 3' : ''}
+                </span>
                 <strong>{formatCurrency(total)}</strong>
               </div>
             </div>
@@ -470,6 +484,9 @@ function CheckoutForm({
 
   const whatsappInvalid = formState.whatsapp && !isValidWhatsappInput(formState.whatsapp);
   const method = PAYMENT_METHODS.find((m) => m.value === formState.paymentMethod);
+  const count = cartEntries.length;
+  const tarjetaUnit = count ? (subtotal + cbuSavings) / count : 0;
+  const cbuUnit = tarjetaUnit - (count ? cbuSavings / count : 0);
 
   return (
     <form className="pp-checkout" onSubmit={onSubmit}>
@@ -608,42 +625,56 @@ function CheckoutForm({
       <div className="pp-checkout-foot">
         <div className="pp-checkout-totals">
           {/*
-            Con transferencia el subtotal de cada perfume ya viene con el 10%
-            menos. Para que no parezca que el descuento no se aplicó, se
-            muestra el precio sin descuento y la diferencia como una línea
-            propia, en vez de cambiar el número en silencio.
+            Cada línea dice de dónde sale su número: el subtotal es la cuenta
+            a precio de tarjeta, la baja por transferencia es la diferencia de
+            precio por perfume ($43.000 a $38.000) multiplicada por la
+            cantidad, y el descuento de cantidad con 3 perfumes es un perfume
+            entero (promo 3 x 2). Así el total se puede seguir sin sorpresas.
           */}
           {cbuSavings > 0 ? (
             <div className="pp-checkout-total is-sub">
-              <span>Subtotal si pagás con tarjeta</span>
+              <span>
+                Si pagás con tarjeta: {count} × {formatCurrency(tarjetaUnit)}
+              </span>
               <strong>{formatCurrency(subtotal + cbuSavings)}</strong>
             </div>
           ) : (
             <div className="pp-checkout-total is-sub">
-              <span>Subtotal</span>
+              <span>
+                Subtotal: {count} × {formatCurrency(tarjetaUnit)}
+              </span>
               <strong>{formatCurrency(subtotal)}</strong>
             </div>
           )}
           {cbuSavings > 0 ? (
             <div className="pp-checkout-total is-discount">
-              <span>10% OFF por transferencia bancaria</span>
+              <span>
+                Por transferencia cada uno baja de {formatCurrency(tarjetaUnit)} a{' '}
+                {formatCurrency(cbuUnit)}
+              </span>
               <strong>−{formatCurrency(cbuSavings)}</strong>
             </div>
           ) : null}
           {discount ? (
             <div className="pp-checkout-total is-discount">
-              <span>Descuento por {cartEntries.length} perfumes</span>
+              <span>
+                {count === 3
+                  ? 'Promo 3 x 2: te ahorrás 1 perfume'
+                  : `Promo por ${count} perfumes`}
+              </span>
               <strong>−{formatCurrency(discount)}</strong>
             </div>
           ) : null}
           <div className="pp-checkout-total is-final">
-            <span>{cbuSavings > 0 ? 'Total a pagar por transferencia' : 'Total a pagar'}</span>
+            <span>
+              {cbuSavings > 0 ? 'Total a pagar por transferencia' : 'Total a pagar'}
+              {count === 3 ? ' — pagás 2 de 3' : ''}
+            </span>
             <strong>{formatCurrency(total)}</strong>
           </div>
         </div>
         <p className="pp-checkout-method">
           {method ? method.label : 'Elegí un medio de pago'}
-          {formState.paymentMethod === 'cbu' ? ' · con 10% OFF aplicado' : ''}
         </p>
         <button type="submit" className="pp-checkout-submit" disabled={loading}>
           {loading ? 'Procesando...' : formState.paymentMethod === 'cbu' ? 'Ver datos para transferir' : 'Pagar ahora'}
