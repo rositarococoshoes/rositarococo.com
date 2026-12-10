@@ -251,7 +251,9 @@ function PerfumeCard({ product, onAdd, cartLocked, priority }) {
                 <li key={count} className="pp-card-combo">
                   <span className="pp-card-combo-qty">
                     {count} perfumes
-                    <small className="pp-card-combo-hint">sumando {count - 1} más</small>
+                    <small className="pp-card-combo-hint">
+                      {count === 3 ? '3 x 2 · pagás 2' : `sumando ${count - 1} más`}
+                    </small>
                   </span>
                   <span className="pp-card-combo-values">
                     <strong className="pp-card-combo-total">
@@ -946,7 +948,7 @@ export default function PerfumesPrivadaLanding() {
         <p className="pp-hero-lede">{PAGE_COPY.lede}</p>
         <p className="pp-hero-offer">
           <span>Llevá 2 y ahorrás <strong>{formatCurrency(discountFor(2))}</strong>.</span>{' '}
-          <span>Llevá 3 y ahorrás <strong>{formatCurrency(discountFor(3))}</strong>.</span>
+          <span><strong>3 x 2:</strong> llevás 3 y te ahorrás <strong>{formatCurrency(discountFor(3))}</strong> — pagás 2.</span>
         </p>
       </header>
 

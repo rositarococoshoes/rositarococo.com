@@ -9,9 +9,10 @@
  *
  * Precios: los de contrarreembolso (1 × $40.000, 2 × $65.000, 3 × $80.000)
  * con un 8% adicional, redondeado para abajo al mil: $43.000 / $70.000 /
- * $86.000 con tarjeta o MercadoPago y $38.000 / $63.000 / $77.000 por
+ * $86.000 con tarjeta o MercadoPago y $38.000 / $63.000 / $76.000 por
  * transferencia. Todos los perfumes valen lo mismo, así que el precio es por
- * escalón de cantidad y no por producto.
+ * escalón de cantidad y no por producto. Llevando 3 se ahorra exactamente un
+ * perfume (3 x 2): el descuento por cantidad es igual al precio unitario.
  *
  * Las fotos viven en `public/assets/perfumes-privada/`; se generan con
  * node scripts/build-perfumes-privada-assets.mjs.
@@ -43,11 +44,11 @@ export const PRICING = {
   /** Total del escalón con tarjeta o MercadoPago. */
   tierPrices: { 1: 43000, 2: 70000, 3: 86000 },
   /** Total del escalón por transferencia. */
-  tierPricesCbu: { 1: 38000, 2: 63000, 3: 77000 },
+  tierPricesCbu: { 1: 38000, 2: 63000, 3: 76000 },
   /** Descuento por cantidad con tarjeta o MercadoPago (unitario menos escalón). */
   cartDiscounts: { 2: 16000, 3: 43000 },
   /** Descuento por cantidad por transferencia (unitario menos escalón CBU). */
-  cartDiscountsCbu: { 2: 13000, 3: 37000 },
+  cartDiscountsCbu: { 2: 13000, 3: 38000 },
 };
 
 export const GENDERS = [
@@ -392,8 +393,9 @@ export const TRUST_POINTS = [
  * Descuento por cantidad para una cantidad dada, según el medio de pago.
  * Sale de restarle el total del escalón al precio unitario multiplicado:
  * con tarjeta 2 lleva $16.000 y 3 lleva $43.000; por transferencia, $13.000
- * y $37.000. Asi el total cierra en $43.000/$70.000/$86.000 y
- * $38.000/$63.000/$77.000 respectivamente.
+ * y $38.000. Asi el total cierra en $43.000/$70.000/$86.000 y
+ * $38.000/$63.000/$76.000 respectivamente. Con 3 el descuento es exactamente
+ * un perfume en ambos medios: se pagan 2 y se llevan 3 (3 x 2).
  */
 export function discountFor(count, paymentMethod = 'tarjeta') {
   if (count <= 1) return 0;

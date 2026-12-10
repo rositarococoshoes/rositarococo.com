@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -53,7 +53,7 @@ test('todos valen lo mismo y su foto existe en la carpeta de la privada', () => 
   }
 });
 
-test('los escalones son $43.000/$70.000/$86.000 y por transferencia $38.000/$63.000/$77.000', () => {
+test('los escalones son $43.000/$70.000/$86.000 y por transferencia $38.000/$63.000/$76.000', () => {
   assert.deepEqual(
     [1, 2, 3].map((n) => calculateTotal(cartOf(...[A, B, C].slice(0, n)), 'tarjeta')),
     [43000, 70000, 86000],
@@ -65,8 +65,11 @@ test('los escalones son $43.000/$70.000/$86.000 y por transferencia $38.000/$63.
   );
   assert.deepEqual(
     [1, 2, 3].map((n) => calculateTotal(cartOf(...[A, B, C].slice(0, n)), 'cbu')),
-    [38000, 63000, 77000],
+    [38000, 63000, 76000],
   );
+  // 3 x 2: llevando 3 se ahorra exactamente un perfume en ambos medios.
+  assert.equal(calculateTotal(cartOf(A, B, C), 'tarjeta'), 2 * PRICING.unitPrice);
+  assert.equal(calculateTotal(cartOf(A, B, C), 'cbu'), 2 * PRICING.cbuUnitPrice);
   assert.equal(calculateTotal([]), 0);
 });
 
@@ -75,7 +78,7 @@ test('el descuento por cantidad depende del medio y el subtotal lo explica', () 
   assert.equal(discountFor(2), 16000);
   assert.equal(discountFor(3), 43000);
   assert.equal(discountFor(2, 'cbu'), 13000);
-  assert.equal(discountFor(3, 'cbu'), 37000);
+  assert.equal(discountFor(3, 'cbu'), 38000);
 
   const cart = cartOf(A, B, C);
   assert.equal(calculateSubtotal(cart, 'tarjeta'), 129000);
@@ -98,4 +101,12 @@ test('mismos métodos de pago que previo pago y rutas propias', () => {
   assert.equal(CBU_ROUTE, '/transferenciacbu-perfumes-privada');
   assert.equal(getThankYouRoute(), THANK_YOU_ROUTE);
   assert.equal(getCbuRoute(), CBU_ROUTE);
+});
+
+test('la landing destaca el 3 x 2', () => {
+  const source = readFileSync(
+    new URL('../src/components/PerfumesPrivadaLanding.js', import.meta.url),
+    'utf8',
+  );
+  assert.match(source, /3 x 2/, 'la promo de 3 tiene que mostrarse como 3 x 2');
 });
