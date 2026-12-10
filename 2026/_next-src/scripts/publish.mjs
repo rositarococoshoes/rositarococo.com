@@ -26,6 +26,9 @@ const rootHtmlFiles = [
   'perfumes-previopago.html',
   'gracias-perfumes-pp.html',
   'transferenciacbu-perfumes-pp.html',
+  'perfumes-privada.html',
+  'gracias-perfumes-privada.html',
+  'transferenciacbu-perfumes-privada.html',
 ];
 
 function run(command, cwd) {
